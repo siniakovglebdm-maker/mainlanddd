@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MainLand Server</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-green: #4CAF50;
+            --dark-bg: #1a1a1a;
+            --sidebar-width: 250px;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Боковая панель */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-right: 2px solid var(--main-green);
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid var(--main-green);
+            color: var(--main-green);
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .nav-btn:hover {
+            background: var(--main-green);
+            color: white;
+            box-shadow: 0 0 15px var(--main-green);
+        }
+
+        /* Контентные зоны */
+        .content-section {
+            margin-left: var(--sidebar-width);
+            height: 100vh;
+            display: none;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Стили раздела "Главная" */
+        #home { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('5398085927965494068_120.jpg'); }
+        
+        .header-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(0,0,0,0.6);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .main-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .subtitle {
+            font-size: 22px;
+            margin-top: 20px;
+            max-width: 600px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+        }
+
+        /* Стили раздела "IP" */
+        #ip-section { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('5398085927965494069_120.jpg'); }
+        
+        .ip-copy-btn {
+            background: var(--main-green);
+            color: white;
+            padding: 20px 40px;
+            font-size: 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .ip-copy-btn:active { transform: scale(0.95); }
+
+        /* Стили раздела "Соцсети" */
+        #socials { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('5398085927965494071_121.jpg'); }
+
+        .tg-btn {
+            display: flex;
+            align-items: center;
+            background: #24A1DE;
+            padding: 15px 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .tg-icon {
+            width: 40px;
+            height: 40px;
+            margin-left: 15px;
+        }
+
+        /* Уведомление о копировании */
+        #copy-toast {
+            visibility: hidden;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 16px;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 8px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="copy-toast">IP скопирован в буфер обмена!</div>
+
+    <div class="sidebar">
+        <button class="nav-btn" onclick="showSection('home')">Главная страница</button>
+        <button class="nav-btn" onclick="showSection('ip-section')">IP Сервера</button>
+        <button class="nav-btn" onclick="showSection('socials')">Наши СоцСети</button>
+    </div>
+
+    <div id="home" class="content-section active">
+        <div class="header-container">
+            <div>
+                <h1 class="main-title">Добро пожаловать на сайт сервера MainLand!</h1>
+                <p class="subtitle">Наш сервер основан по сюжету MineShield. На сервере установлен лор, так что будьте готовы к невидимкам, метеоритам и к другим происшествиям!</p>
+            </div>
+            <img src="5398085927965494073_121.jpg" alt="Logo" class="logo">
+        </div>
+    </div>
+
+    <div id="ip-section" class="content-section">
+        <h2 style="font-size: 40px; margin-bottom: 20px;">Нажми, чтобы скопировать IP:</h2>
+        <button class="ip-copy-btn" onclick="copyIP()">MainLand-III.aternos.me</button>
+    </div>
+
+    <div id="socials" class="content-section">
+        <a href="https://t.me/твой_канал" target="_blank" class="tg-btn">
+            Наш Telegram
+            <img src="5398085927965494072_121.jpg" alt="TG" class="tg-icon">
+        </a>
+    </div>
+
+    <script>
+        function showSection(id) {
+            // Скрываем все секции
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Показываем нужную
+            document.getElementById(id).classList.add('active');
+        }
+
+        function copyIP() {
+            const ip = "MainLand-III.aternos.me";
+            navigator.clipboard.writeText(ip).then(() => {
+                const toast = document.getElementById("copy-toast");
+                toast.style.visibility = "visible";
+                setTimeout(() => { toast.style.visibility = "hidden"; }, 3000);
+            });
+        }
+    </script>
+</body>
+</html>
